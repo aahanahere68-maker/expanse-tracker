@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Expense Tracker — Premium Personal Finance</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glowing Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) / Bottom Nav (Mobile) -->
+        <header class="app-header">
+            <div class="brand-logo">
+                <span class="material-icons-round logo-icon">account_balance_wallet</span>
+                <h1>Wisdom<span class="logo-accent">Tracker</span></h1>
+            </div>
+            <div class="header-actions">
+                <span id="current-date-badge" class="date-badge">May 22, 2026</span>
+                <button id="clear-all-btn" class="icon-btn-secondary" title="Clear All Data">
+                    <span class="material-icons-round">delete_forever</span>
+                </button>
+                <button id="export-data-btn" class="icon-btn-secondary" title="Export CSV">
+                    <span class="material-icons-round">download</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Panel: Financial Highlights & Actions -->
+            <section class="grid-panel panel-left">
+                <!-- Net Balance Card -->
+                <div class="balance-card glass-panel">
+                    <div class="balance-meta">
+                        <span class="panel-subtitle">Total Balance</span>
+                        <h2 id="total-balance" class="balance-amount">₹0.00</h2>
+                    </div>
+                    <div class="balance-glow"></div>
+                </div>
+
+                <!-- Income & Expenses mini cards -->
+                <div class="stats-row">
+                    <div class="stat-card glass-panel income">
+                        <div class="stat-icon-wrapper">
+                            <span class="material-icons-round">arrow_upward</span>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Income</span>
+                            <span id="total-income" class="stat-value text-emerald">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel expense">
+                        <div class="stat-icon-wrapper">
+                            <span class="material-icons-round">arrow_downward</span>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Expenses</span>
+                            <span id="total-expense" class="stat-value text-rose">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Card -->
+                <div class="budget-card glass-panel">
+                    <div class="budget-header">
+                        <div class="budget-title">
+                            <span class="material-icons-round icon-purple">donut_large</span>
+                            <h3>Monthly Budget</h3>
+                        </div>
+                        <button id="edit-budget-btn" class="edit-btn">
+                            <span class="material-icons-round">edit</span>
+                        </button>
+                    </div>
+                    <div class="budget-body">
+                        <div class="budget-progress-container">
+                            <div class="budget-progress-ring-wrapper">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <circle id="budget-progress-ring" class="progress-ring-circle" stroke="url(#purple-gradient)" stroke-width="8" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <!-- Gradient definition inside svg -->
+                                    <defs>
+                                        <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#a78bfa" />
+                                            <stop offset="100%" stop-color="#7c3aed" />
+                                        </linearGradient>
+                                        <linearGradient id="warning-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#f87171" />
+                                            <stop offset="100%" stop-color="#dc2626" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="budget-ring-text">
+                                    <span id="budget-percentage" class="percentage-val">0%</span>
+                                    <span class="percentage-label">used</span>
+                                </div>
+                            </div>
+                            <div class="budget-numeric">
+                                <div class="budget-limit">
+                                    <span class="label">Budget Limit</span>
+                                    <span id="budget-limit-val" class="val">₹25,000.00</span>
+                                </div>
+                                <div class="budget-remaining">
+                                    <span class="label">Remaining</span>
+                                    <span id="budget-remaining-val" class="val">₹25,000.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Analytics & Categorization -->
+            <section class="grid-panel panel-center glass-panel">
+                <div class="panel-header">
+                    <span class="material-icons-round title-icon">pie_chart</span>
+                    <h3>Expense Breakdown</h3>
+                </div>
+                
+                <div class="charts-section">
+                    <!-- Dynamic SVG Doughnut Chart -->
+                    <div class="chart-wrapper">
+                        <svg id="categories-chart" viewBox="0 0 200 200" width="100%" height="100%">
+                            <!-- Fallback circle when empty -->
+                            <circle cx="100" cy="100" r="70" fill="transparent" stroke="rgba(255, 255, 255, 0.05)" stroke-width="20" />
+                        </svg>
+                        <div class="chart-inner-label">
+                            <span class="label">Top Category</span>
+                            <span id="top-category-name" class="val">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Categories Legend -->
+                    <div id="chart-legend" class="chart-legend">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="budget-warnings" id="budget-alert-box" style="display: none;">
+                    <div class="alert-banner warning">
+                        <span class="material-icons-round">warning</span>
+                        <div class="alert-content">
+                            <h4>Budget Threshold Exceeded!</h4>
+                            <p>You have used over 90% of your allocated budget.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Transaction Feed & Add -->
+            <section class="grid-panel panel-right glass-panel">
+                <div class="panel-header tab-header">
+                    <div class="tabs">
+                        <button id="tab-history" class="tab-btn active">History</button>
+                        <button id="tab-add" class="tab-btn">Add Transaction</button>
+                    </div>
+                </div>
+
+                <!-- Tab Content 1: Transaction History Feed -->
+                <div id="content-history" class="tab-content active">
+                    <div class="filters-bar">
+                        <div class="search-box">
+                            <span class="material-icons-round search-icon">search</span>
+                            <input type="text" id="search-input" placeholder="Search transactions...">
+                        </div>
+                        <div class="dropdown-filter">
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="Food & Dining">Food & Dining</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Housing & Bills">Housing & Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Investments">Investments</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- History List -->
+                    <div class="transactions-feed">
+                        <div id="transactions-list" class="transactions-list">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                        <div id="empty-state" class="empty-state" style="display: none;">
+                            <span class="material-icons-round empty-icon">receipt_long</span>
+                            <p>No transactions found</p>
+                            <span>Add a transaction to get started!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: Add Transaction Form -->
+                <div id="content-add" class="tab-content">
+                    <form id="transaction-form" class="transaction-form" novalidate>
+                        <!-- Form Header Type Selector -->
+                        <div class="type-selector">
+                            <label class="type-option expense">
+                                <input type="radio" name="transaction-type" value="expense" checked>
+                                <div class="selector-box">
+                                    <span class="material-icons-round">trending_down</span>
+                                    <span>Expense</span>
+                                </div>
+                            </label>
+                            <label class="type-option income">
+                                <input type="radio" name="transaction-type" value="income">
+                                <div class="selector-box">
+                                    <span class="material-icons-round">trending_up</span>
+                                    <span>Income</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Form Fields -->
+                        <div class="form-group">
+                            <label for="input-title">Description</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round input-icon">description</span>
+                                <input type="text" id="input-title" placeholder="e.g. Groceries, Netflix, Salary" required>
+                            </div>
+                            <span class="error-msg" id="error-title">Please enter a description</span>
+                        </div>
+
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="input-amount">Amount (₹)</label>
+                                <div class="input-wrapper">
+                                    <span class="material-icons-round input-icon">attach_money</span>
+                                    <input type="number" id="input-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                                </div>
+                                <span class="error-msg" id="error-amount">Please enter an amount > 0</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="input-date">Date</label>
+                                <div class="input-wrapper">
+                                    <span class="material-icons-round input-icon">calendar_today</span>
+                                    <input type="date" id="input-date" required>
+                                </div>
+                                <span class="error-msg" id="error-date">Please select a valid date</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <div class="category-chips" id="category-chips-container">
+                                <!-- Chips rendered dynamically to match type -->
+                            </div>
+                            <span class="error-msg" id="error-category">Please select a category</span>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span class="material-icons-round">add_circle</span>
+                            <span>Add Transaction</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Budget Edit -->
+    <div id="budget-modal" class="modal-overlay">
+        <div class="modal-content glass-panel animate-zoom">
+            <div class="modal-header">
+                <h3>Update Monthly Budget</h3>
+                <button id="close-budget-modal" class="close-btn">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Set your total spending limit for this month. We will alert you as you approach this limit.</p>
+                <div class="form-group">
+                    <label for="input-budget">Budget Limit (₹)</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">payments</span>
+                        <input type="number" id="input-budget" min="1" step="100" placeholder="e.g. 25000">
+                    </div>
+                    <span class="error-msg" id="error-budget">Please enter a valid budget amount</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-budget-btn" class="btn-secondary">Cancel</button>
+                <button id="save-budget-btn" class="btn-primary">Save Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
